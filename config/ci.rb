@@ -7,6 +7,8 @@ CI.run do
 
   step 'Security: Brakeman', 'bin/brakeman --no-pager'
 
+  step 'Security: Bundler audit', 'bin/bundle audit check --update'
+
   step 'Unit Tests: RSpec', 'bin/rails spec'
 
   # Optional: set a green GitHub commit status to unblock PR merge.

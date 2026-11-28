@@ -38,6 +38,7 @@ group :development, :test do
   gem 'rspec_junit_formatter', '~> 0.8.0'
   gem 'factory_bot_rails', '~> 6.5.1'
   gem 'brakeman', '~> 8.1.0', require: false
+  gem 'bundler-audit', '~> 0.9.3', require: false
 end
 
 group :development do
