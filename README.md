@@ -90,6 +90,22 @@ If you want to deploy Airport Gap to your own server:
 
 For more details on deploying a Rails application using Kamal using Airport Gap as an example, check out the video ["Rails Deployments Made Easy with Terraform and Kamal"](https://www.youtube.com/watch?v=uVGo7eZr6wU) on YouTube.
 
+## Testing favorites from your account
+
+Sign in and open Quick Start on the [account page](https://airportgap.com/tokens)
+or at `/tokens` locally. Copy the cURL command and run it in a terminal to fetch
+your favorites. Keep the command private because it includes your token. An empty
+account returns `{"data":[]}` with HTTP 200.
+
+After changing favorites through the API, refresh **Your Favorite Airports** on
+the same server. The list shows 10 favorites per page, newest first. Use the
+favorite ID from the first column to read, update, or delete an individual
+favorite through the API.
+
+To reset your test data, select **Clear All Favorites** and confirm. This removes
+all favorites and notes for your account across every page. The button requires
+JavaScript so the browser can ask for confirmation.
+
 ## OpenAPI and Swagger UI
 
 Download [openapi.json](https://airportgap.com/openapi.json) or open
