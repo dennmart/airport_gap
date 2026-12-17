@@ -7,8 +7,6 @@
   <div class="w-full md:w-1/4 p-4 h-full md:h-screen sticky top-auto md:top-0 md:overflow-y-auto">
     <nav class="sidebar h-full overflow-y-auto text-base scrolling-touch md:h-auto md:block md:sticky">
       <h3 class="sidebar-heading">API documentation</h3>
-      <p class="mb-4"><%= link_to "Try the API with Swagger UI", swagger_path, data: { turbo: false } %><br>
-        <%= link_to "Download OpenAPI specification", openapi_path, download: "openapi.json", data: { turbo: false } %></p>
 
       <ul class="mb-6">
         <li>
@@ -34,6 +32,12 @@
         </li>
         <li>
           <a href="#failure_simulation">Failure Simulation</a>
+        </li>
+        <li>
+          <a href="#openapi">OpenAPI</a>
+        </li>
+        <li>
+          <a href="#try_the_api">Try the API</a>
         </li>
       </ul>
 
@@ -345,6 +349,28 @@
           }
         JSON
       ) %>
+    </section>
+
+    <section>
+      <h2 class="section-title" id="openapi">OpenAPI</h2>
+
+      <p>
+        The Airport Gap API is fully described in an OpenAPI specification. Import it into tools like Postman or Bruno
+        to get every endpoint ready to use, or use it in your test suite to practice contract testing by checking
+        real responses against the documented schemas.
+      </p>
+
+      <%= link_to "Download OpenAPI specification", openapi_path, class: "button button-primary", download: "openapi.json", data: { turbo: false } %>
+    </section>
+
+    <section>
+      <h2 class="section-title" id="try_the_api">Try the API</h2>
+
+      <p>
+        Want to explore before writing any tests? You can send requests to every endpoint and inspect the responses
+        straight from your browser, without setting up an API client.
+        <%= link_to "Try the API in your browser", swagger_path, data: { turbo: false } %>.
+      </p>
     </section>
 
     <h1 class="reference-title">API endpoints reference</h1>

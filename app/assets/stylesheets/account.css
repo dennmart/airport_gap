@@ -152,7 +152,8 @@
   overflow-x: auto;
 }
 
-.account .button {
+.account .button,
+.api-docs .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -167,12 +168,14 @@
   cursor: pointer;
 }
 
-.account .button-primary {
+.account .button-primary,
+.api-docs .button-primary {
   background: var(--sign-green);
   color: var(--sign-white);
 }
 
-.account .button-primary:hover {
+.account .button-primary:hover,
+.api-docs .button-primary:hover {
   background: var(--sign-green-dark);
   border-color: var(--sign-green-dark);
 }

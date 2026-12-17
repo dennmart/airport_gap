@@ -281,3 +281,99 @@
     }
   }
 }
+
+/*
+  Swagger UI (/docs/swagger), restyled to match the docs. Swagger's stylesheet
+  loads after ours, so these selectors use the #swagger-ui id to win.
+*/
+#swagger-ui .swagger-ui {
+  color: var(--text);
+
+  /* Swagger sets a font on nearly every selector; override them in one go. */
+  * {
+    font-family: var(--font) !important;
+  }
+
+  :is(code, pre, textarea, .microlight, .opblock-summary-path, .opblock-summary-method, .parameter__type, .parameter__in, .prop-type, .prop-format, .model, .response-col_status),
+  :is(code, pre, .microlight, .opblock-summary-path, .model) * {
+    font-family: var(--mono) !important;
+  }
+
+  /* The page intro already covers what the spec's info block says. */
+  .information-container {
+    display: none;
+  }
+
+  .wrapper {
+    max-width: 76rem;
+    padding: 0 1rem;
+
+    @media (min-width: 48rem) {
+      padding: 0 2rem;
+    }
+  }
+
+  .scheme-container {
+    margin: 0 0 1rem;
+    padding: 1rem 0;
+    background: none;
+    box-shadow: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .opblock-tag {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    border-bottom-color: var(--rule);
+  }
+
+  :is(h4, h5, th, .opblock-summary-path) {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .opblock {
+    box-shadow: none;
+    background: var(--surface);
+    border-color: var(--verb);
+
+    .opblock-summary {
+      border-color: var(--verb);
+    }
+
+    .opblock-summary-method {
+      background: var(--verb);
+    }
+
+    .tab-header .tab-item.active h4 span::after {
+      background: var(--verb);
+    }
+  }
+
+  .opblock-get { --verb: var(--verb-get); }
+  .opblock-post { --verb: var(--verb-post); }
+  .opblock-patch, .opblock-put { --verb: var(--verb-patch); }
+  .opblock-delete { --verb: var(--verb-delete); }
+
+  /* Code panels, matching the docs. Swagger sets the background inline. */
+  .highlight-code .microlight {
+    background: var(--sign-green-dark) !important;
+  }
+
+  .opblock-summary .authorization__btn {
+    margin-right: 0.5rem;
+  }
+
+  .btn.authorize,
+  .btn.execute {
+    border-color: var(--sign-green);
+    background: var(--sign-green);
+    color: var(--sign-white);
+
+    svg {
+      fill: currentColor;
+    }
+  }
+}

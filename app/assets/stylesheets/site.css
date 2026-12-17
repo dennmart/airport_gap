@@ -30,6 +30,7 @@ body {
 
 .home :focus-visible,
 .docs :focus-visible,
+#swagger-ui :focus-visible,
 .account :focus-visible,
 .masthead :focus-visible {
   outline: 3px solid var(--ink);
@@ -93,6 +94,9 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.5rem;
+  /* Set here so the links don't inherit a different size from each page's wrapper. */
+  font-size: 1.125rem;
+  line-height: 1.5;
   font-weight: 600;
   color: var(--ink);
 }
