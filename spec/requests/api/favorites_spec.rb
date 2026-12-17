@@ -2,6 +2,13 @@ require 'rails_helper'
 
 RSpec.describe 'API Favorites' do
   describe 'GET /api/favorites' do
+    it 'accepts the bearer header sent by Swagger UI' do
+      user = create(:user)
+      get '/api/favorites', headers: { 'Authorization' => "Bearer #{user.token}" }
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body).to eq('data' => [])
+    end
+
     it 'returns all favorites for the authenticated user' do
       user = create(:user)
       create_list(:favorite, 3, user: user)

@@ -7,6 +7,8 @@
   <div class="w-full md:w-1/4 p-4 h-full md:h-screen sticky top-auto md:top-0 md:overflow-y-auto">
     <nav class="sidebar h-full overflow-y-auto text-base scrolling-touch md:h-auto md:block md:sticky">
       <h3 class="sidebar-heading">API documentation</h3>
+      <p class="mb-4"><%= link_to "Try the API with Swagger UI", swagger_path, data: { turbo: false } %><br>
+        <%= link_to "Download OpenAPI specification", openapi_path, download: "openapi.json", data: { turbo: false } %></p>
 
       <ul class="mb-6">
         <li>
@@ -147,6 +149,10 @@
 
       <p>
         The base URL for all endpoints for the Airport Gap API is <span class="monospace-inline">https://airportgap.com/api</span>.
+      </p>
+
+      <p>
+        To use Postman or Bruno, download the OpenAPI specification, choose Import in your client, and select the JSON file. Set the base URL to https://airportgap.com/api when using the hosted API.
       </p>
 
       <p>

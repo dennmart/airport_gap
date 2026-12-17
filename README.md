@@ -89,3 +89,13 @@ If you want to deploy Airport Gap to your own server:
 - Run `kamal setup` to deploy the application to a new server.
 
 For more details on deploying a Rails application using Kamal using Airport Gap as an example, check out the video ["Rails Deployments Made Easy with Terraform and Kamal"](https://www.youtube.com/watch?v=uVGo7eZr6wU) on YouTube.
+
+## OpenAPI and Swagger UI
+
+Download [openapi.json](https://airportgap.com/openapi.json) or open
+[Swagger UI](https://airportgap.com/docs/swagger). Import the JSON file in Postman
+or Bruno and select `https://airportgap.com/api` for the hosted API. Locally,
+visit `/docs/swagger` and keep the relative `/api` server selected.
+
+Use POST /tokens and paste the returned token into Authorize. Favorites changes
+persist on the selected server. Reloading Swagger UI clears authorization.

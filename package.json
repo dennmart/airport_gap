@@ -1,13 +1,17 @@
 {
   "name": "airport_gap",
   "private": true,
+  "scarfSettings": {
+    "enabled": false
+  },
   "engines": {
     "node": ">= 20.10"
   },
   "dependencies": {
     "@hotwired/turbo-rails": "8.0.23",
     "@rails/ujs": "7.1.600",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "swagger-ui-dist": "^5.36.0"
   },
   "version": "0.1.0",
   "devDependencies": {},

@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   root 'home#index'
 
   get '/docs', to: 'docs#index', as: :docs
+  get '/docs/swagger', to: 'docs#swagger', as: :swagger
   get '/openapi.json', to: 'docs#openapi', as: :openapi
 
   get '/login', to: 'sessions#new', as: :login
