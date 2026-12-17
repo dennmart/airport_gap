@@ -99,3 +99,9 @@ visit `/docs/swagger` and keep the relative `/api` server selected.
 
 Use POST /tokens and paste the returned token into Authorize. Favorites changes
 persist on the selected server. Reloading Swagger UI clears authorization.
+
+When changing API routes, serializers, or responses, update `config/openapi.json`
+and the corresponding request examples together. Run `yarn install`, `yarn build`,
+and `bin/rspec spec/requests/openapi_spec.rb spec/requests/api`. Swagger Parser
+checks the document and references, and Committee checks actual response bodies
+and headers. The two deliberately invalid simulation responses have dedicated tests.

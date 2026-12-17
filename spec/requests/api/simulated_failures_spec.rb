@@ -48,6 +48,13 @@ RSpec.describe 'API Simulated Failures' do
   end
 
   describe 'X-Simulate: malformed-json' do
+    it 'recognizes mixed case, whitespace and an option on a malformed JSON simulation' do
+      get '/api/airports', headers: { 'X-Simulate' => '  Malformed-JSON:foo  ' }
+
+      expect(response).to have_http_status(:ok)
+      expect { response.parsed_body }.to raise_error(JSON::ParserError)
+    end
+
     it 'responds with an unparseable body and a JSON content type' do
       get '/api/airports', headers: { 'X-Simulate' => 'malformed-json' }
 

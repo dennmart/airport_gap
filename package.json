@@ -14,7 +14,9 @@
     "swagger-ui-dist": "^5.36.0"
   },
   "version": "0.1.0",
-  "devDependencies": {},
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "^13.1.0"
+  },
   "scripts": {
     "build": "esbuild app/javascript/*.* --bundle --sourcemap --outdir=app/assets/builds"
   }

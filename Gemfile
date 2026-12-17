@@ -48,6 +48,7 @@ end
 
 group :test do
   gem 'shoulda-matchers', '~> 8.0.1'
+  gem 'committee', '~> 5.7.0'
   gem 'faker', '~> 3.8.0'
   gem 'rails-controller-testing', '~> 1.0.5'
   gem 'webmock', '~> 5.1.0'

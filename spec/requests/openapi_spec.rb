@@ -1,3 +1,4 @@
+require 'open3'
 require 'rails_helper'
 
 RSpec.describe 'OpenAPI' do
@@ -13,6 +14,14 @@ RSpec.describe 'OpenAPI' do
       [path.delete_prefix('/api').delete_suffix('(.:format)').sub(':id', '{id}'), route.verb.downcase]
     end
     expect(paths.flat_map { |path, verbs| verbs.keys.map { |verb| [path, verb] } }).to match_array(routes)
+  end
+
+  it 'validates the OpenAPI document and references with Swagger Parser' do
+    script = "require('@apidevtools/swagger-parser').validate('config/openapi.json')"
+    output, status = Open3.capture2e('node', '-e', script)
+    expect(status).to be_success, "Swagger Parser failed. Run yarn install if dependencies are missing.\n#{output}"
+  rescue Errno::ENOENT
+    raise 'OpenAPI validation requires Node.js on PATH. Install the version in .tool-versions and run yarn install.'
   end
 
   it 'links to the interactive reference and download' do
