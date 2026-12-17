@@ -5,10 +5,10 @@ ruby '4.0.10'
 
 gem 'rails', '8.1.4.1'
 gem 'pg', '~> 1.7.0'
-gem 'puma', '~> 8.1.4'
+gem 'puma', '~> 8.2.0'
 gem 'jbuilder', '~> 2.15.1'
 gem 'bcrypt', '~> 3.1.22'
-gem 'bootsnap', '~> 1.26.2', require: false
+gem 'bootsnap', '~> 1.27.0', require: false
 gem 'csv', '~> 3.3.7', require: false
 gem 'jsonapi-serializer', '~> 2.2.0'
 gem 'will_paginate', '~> 4.0.1'
@@ -28,12 +28,12 @@ gem 'rubocop-performance', '~> 1.27', require: false
 gem 'rubocop-factory_bot', '~> 2.28', require: false
 gem 'redis', '~> 6.1.1'
 gem 'kamal', '~> 2.12.0'
-gem 'thruster', '~> 0.1.27'
-gem 'tailwindcss-ruby', '~> 4.3.3'
+gem 'thruster', '~> 0.1.29'
+gem 'tailwindcss-ruby', '~> 4.3.5'
 gem 'tailwindcss-rails', '~> 4.7.0'
 
 group :development, :test do
-  gem 'debug', '~> 1.11.0', require: 'debug/prelude'
+  gem 'debug', '~> 1.12.0', require: 'debug/prelude'
   gem 'rspec-rails', '~> 8.1.0'
   gem 'rspec_junit_formatter', '~> 0.8.0'
   gem 'factory_bot_rails', '~> 6.5.1'
@@ -50,5 +50,5 @@ group :test do
   gem 'shoulda-matchers', '~> 8.0.1'
   gem 'faker', '~> 3.8.0'
   gem 'rails-controller-testing', '~> 1.0.5'
-  gem 'webmock', '~> 4.3.0'
+  gem 'webmock', '~> 5.1.0'
 end
