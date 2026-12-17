@@ -1,6 +1,15 @@
 require 'rails_helper'
 
 RSpec.describe 'Account favorites' do
+  it 'does not let signed-out visitors clear favorites' do
+    favorite = create(:favorite)
+
+    delete clear_all_favorites_path
+
+    expect(response).to redirect_to(new_tokens_path)
+    expect(favorite.reload).to be_persisted
+  end
+
   context 'when signed in' do
     let(:user) { create(:user) }
 
@@ -33,6 +42,7 @@ RSpec.describe 'Account favorites' do
       expect(section.at_css('.favorite-name + .favorite-note').text).to eq("Note: #{note}")
       expect(section.at_css('tbody td').text).to eq("ID #{favorite.id}")
       expect(section.at_css('script')).to be_nil
+      expect(section.at_css('form[hidden][data-turbo-confirm]')['action']).to eq(clear_all_favorites_path)
     end
 
     def create_favorites
@@ -59,6 +69,20 @@ RSpec.describe 'Account favorites' do
       expect(section.at_css('tbody tr').text).to include(favorites.first.airport.name)
       expect(section.at_css('.favorite-note')).to be_nil
       expect(section.at_css('a[rel=prev]')['href']).to eq('/tokens?page=1#favorites')
+    end
+
+    it 'clears all pages for only the signed-in user' do
+      favorites = create_favorites
+      other = create(:favorite, airport: favorites.first.airport)
+
+      delete clear_all_favorites_path
+
+      expect(response).to have_http_status(:see_other)
+      expect(user.favorites.reload).to be_empty
+      expect(other.reload).to be_persisted
+      follow_redirect!
+      expect(response.body).to include('All your favorite airports have been removed.')
+      expect(response.body).to include("You haven't saved any favorite airports yet.")
     end
 
     it 'returns to the first page if the requested page no longer exists' do

@@ -44,5 +44,7 @@
     <% end %>
 
     <p><%= link_to "Favorites API documentation →", docs_path(anchor: "api_ref_get_favorites") %></p>
+    <%= button_to "Clear All Favorites", clear_all_favorites_path, method: :delete, class: "button button-danger",
+          form: { hidden: true, data: { turbo_confirm: "Are you sure you want to remove all your favorite airports? This action cannot be undone." } } %>
   <% end %>
 </section>

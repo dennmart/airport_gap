@@ -23,6 +23,8 @@ Rails.application.routes.draw do
 
   resources :airports, only: [:index]
 
+  delete '/favorites/clear_all', to: 'favorites#clear_all', as: :clear_all_favorites
+
   namespace :api do
     resources :airports, only: [:index, :show] do
       collection do

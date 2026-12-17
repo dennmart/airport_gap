@@ -385,3 +385,12 @@
   gap: 1rem;
   margin-bottom: 1.5rem;
 }
+
+.account .button-danger {
+  border-color: var(--verb-delete);
+  color: var(--verb-delete);
+}
+
+.account .button-danger:hover {
+  background: #ffd9d4;
+}
