@@ -25,6 +25,10 @@
   max-width: 40rem;
 }
 
+.account-dashboard {
+  max-width: 48rem;
+}
+
 /* Intro and form, side by side from 48rem */
 
 .account-panel {
@@ -313,4 +317,30 @@
   border-top: 1px solid var(--rule);
   font-weight: 600;
   color: var(--ink);
+}
+
+.quick-start {
+  margin-top: 2rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.quick-start-command {
+  position: relative;
+}
+
+.quick-start-command .example-code {
+  padding-right: 3rem;
+  overflow-wrap: anywhere;
+  margin-bottom: 1rem;
+}
+
+.quick-start-command .copy-button {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+}
+
+.quick-start > a {
+  font-weight: 600;
 }

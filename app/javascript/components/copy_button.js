@@ -17,7 +17,7 @@ function setup(button) {
       button.classList.add("is-copied");
       status.textContent = "Copied to the clipboard.";
     } catch {
-      status.textContent = "Couldn't copy. Select the token and copy it instead.";
+      status.textContent = "Couldn't copy. Select the text and copy it instead.";
     }
 
     clearTimeout(timer);

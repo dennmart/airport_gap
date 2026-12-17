@@ -80,7 +80,10 @@
     margin: 2rem 0;
     border-bottom: 1px solid var(--rule);
   }
+}
 
+.api-docs .main-section,
+.quick-start {
   .section-title {
     display: flex;
     flex-wrap: wrap;
@@ -132,7 +135,9 @@
     .mi, .mf, .kc { color: #ffd9a0; }
     .p { color: #b9d3bc; }
   }
+}
 
+.api-docs .main-section {
   .monospace-inline {
     overflow-wrap: anywhere;
     font-family: var(--mono);
@@ -162,7 +167,10 @@
     &.patch { color: var(--verb-patch); }
     &.delete { color: var(--verb-delete); }
   }
+}
 
+.api-docs .main-section,
+.quick-start {
   .example-section-header {
     display: flex;
     flex-wrap: wrap;
@@ -190,7 +198,9 @@
   .example-code {
     margin-top: 0;
   }
+}
 
+.api-docs .main-section {
   /* Tables, matching the home page endpoint list. */
   .parameters-table {
     width: 100%;
