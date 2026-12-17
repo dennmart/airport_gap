@@ -32,6 +32,7 @@
       </div>
 
       <ul class="account-links">
+        <li><%= link_to "Your Favorite Airports", "#favorites" %></li>
         <li><%= link_to "Change Password", change_password_path %></li>
         <li><%= link_to "API Documentation", docs_path %></li>
         <li><%= link_to "Sign Out", logout_path, method: :delete %></li>
@@ -64,5 +65,7 @@
 
       <%= link_to "Try the API in your browser →", swagger_path, data: { turbo: false } %>
     </section>
+
+    <%= render "favorites", favorites: @favorites %>
   </div>
 </div>

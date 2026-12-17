@@ -319,7 +319,8 @@
   color: var(--ink);
 }
 
-.quick-start {
+.quick-start,
+.account-favorites {
   margin-top: 2rem;
   font-size: 1rem;
   line-height: 1.6;
@@ -343,4 +344,44 @@
 
 .quick-start > a {
   font-weight: 600;
+}
+
+.account-favorites {
+  overflow-wrap: anywhere;
+}
+
+.favorite-name {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.favorite-note {
+  display: block;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.favorite-label {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  .account-favorites .parameters-table tbody td:last-child {
+    display: inline;
+    margin-left: 0.5rem;
+  }
+
+  .favorite-label {
+    display: inline;
+    color: var(--text-muted);
+  }
+}
+
+.favorites-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }

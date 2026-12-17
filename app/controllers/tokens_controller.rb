@@ -1,7 +1,14 @@
 class TokensController < ApplicationController
   before_action :authorize, only: [:show, :regenerate]
 
-  def show; end
+  def show
+    favorites = current_user.favorites.includes(:airport).order(created_at: :desc, id: :desc)
+    @favorites = favorites.paginate(page: params[:page], per_page: 10)
+
+    return unless @favorites.current_page > 1 && @favorites.empty?
+
+    redirect_to tokens_path(anchor: 'favorites')
+  end
 
   def new
     @user = User.new

@@ -83,7 +83,8 @@
 }
 
 .api-docs .main-section,
-.quick-start {
+.quick-start,
+.account-favorites {
   .section-title {
     display: flex;
     flex-wrap: wrap;
@@ -200,7 +201,8 @@
   }
 }
 
-.api-docs .main-section {
+.api-docs .main-section,
+.account-favorites {
   /* Tables, matching the home page endpoint list. */
   .parameters-table {
     width: 100%;
@@ -271,7 +273,9 @@
       }
     }
   }
+}
 
+.api-docs .main-section {
   .auth-required-notice {
     display: inline-flex;
     align-items: center;

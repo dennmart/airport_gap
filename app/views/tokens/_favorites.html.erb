@@ -1,0 +1,48 @@
+<section class="account-card account-favorites" id="favorites" aria-labelledby="favorites-title">
+  <h2 class="section-title" id="favorites-title">Your Favorite Airports</h2>
+
+  <% if favorites.empty? %>
+    <p>You haven't saved any favorite airports yet. Try adding one using the API, then refresh this page to see it here.</p>
+    <%= link_to "Learn how to add a favorite →", docs_path(anchor: "api_ref_post_favorites") %>
+  <% else %>
+    <p>These are the airports you've saved through the API. Refresh this page to see your latest changes.</p>
+
+    <table class="parameters-table" aria-labelledby="favorites-title">
+      <thead>
+        <tr>
+          <th scope="col">Favorite ID</th>
+          <th scope="col">Airport</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% favorites.each do |favorite| %>
+          <% airport = favorite.airport %>
+          <tr>
+            <td><span class="favorite-label" aria-hidden="true">ID </span><%= favorite.id %></td>
+            <td>
+              <strong><%= airport.iata %></strong> · <%= airport.city %>
+              <span class="favorite-name"><%= airport.name %></span>
+              <% if favorite.note.present? %>
+                <small class="favorite-note">Note: <%= favorite.note %></small>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <% if favorites.total_pages > 1 %>
+      <nav class="favorites-pagination" aria-label="Favorite airports">
+        <% if favorites.previous_page %>
+          <%= link_to "Previous", tokens_path(page: favorites.previous_page, anchor: "favorites"), rel: "prev" %>
+        <% end %>
+        <span>Page <%= favorites.current_page %> of <%= favorites.total_pages %></span>
+        <% if favorites.next_page %>
+          <%= link_to "Next", tokens_path(page: favorites.next_page, anchor: "favorites"), rel: "next" %>
+        <% end %>
+      </nav>
+    <% end %>
+
+    <p><%= link_to "Favorites API documentation →", docs_path(anchor: "api_ref_get_favorites") %></p>
+  <% end %>
+</section>
