@@ -3,7 +3,7 @@ FactoryBot.define do
     name { "#{Faker::Name.name} Airport" }
     city { Faker::Address.city }
     country { Faker::Address.country }
-    iata { ('A'..'Z').to_a.sample(3).join }
+    sequence(:iata, 'AAA')
     icao { ('A'..'Z').to_a.sample(4).join }
     latitude { Faker::Address.latitude }
     longitude { Faker::Address.longitude }

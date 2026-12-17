@@ -213,7 +213,7 @@
           <strong>404 (Not Found)</strong>: Your request was unsuccessful because you attempted to access a resource that doesn't exist.
         </li>
         <li>
-          <strong>422 (Unprocessable Entity)</strong>: Your request was unsuccessful because you did not submit the necessary parameters for the endpoint.
+          <strong>422 (Unprocessable Entity)</strong>: Your request was unsuccessful because the request failed validation. Check the error details for the reason.
         </li>
         <li>
           <strong>429 (Too Many Request)</strong>: Your request was unsuccessful because you accessed the Airport Gap API too many times in a short period.
@@ -897,7 +897,8 @@
       </div>
 
       <p>
-        Allows you to save a favorite airport to your Airport Gap account.
+        You can save up to <%= Favorite::MAX_FAVORITES_PER_USER %> favorite airports per account.
+        If you reach the limit, this endpoint returns HTTP 422. Remove a favorite before adding another.
       </p>
 
       <p class="example-section-header">

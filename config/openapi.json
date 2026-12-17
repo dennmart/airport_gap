@@ -379,6 +379,7 @@
       "post": {
         "operationId": "createFavorite",
         "summary": "Save an airport by IATA code",
+        "description": "You can save up to 10 favorite airports per account. At the limit, requests return HTTP 422. Remove a favorite before adding another.",
         "tags": [
           "Favorites"
         ],
@@ -884,7 +885,7 @@
         }
       },
       "422": {
-        "description": "Invalid input or duplicate favorite",
+        "description": "Invalid input, duplicate favorite, or favorite limit reached",
         "content": {
           "application/json": {
             "schema": {

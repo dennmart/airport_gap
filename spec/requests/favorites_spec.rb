@@ -45,15 +45,18 @@ RSpec.describe 'Account favorites' do
       expect(section.at_css('form[hidden][data-turbo-confirm]')['action']).to eq(clear_all_favorites_path)
     end
 
-    def create_favorites
+    def create_legacy_favorites
       ('AAA'..'AAK').map do |iata|
         airport = create(:airport, iata: iata)
-        create(:favorite, airport: airport, user: user, note: nil)
+        # Accounts created before the limit can still have more than 10 favorites.
+        favorite = build(:favorite, airport: airport, user: user, note: nil)
+        favorite.save!(validate: false)
+        favorite
       end
     end
 
     it 'paginates newest first and handles missing notes' do
-      favorites = create_favorites
+      favorites = create_legacy_favorites
 
       get tokens_path
 
@@ -72,7 +75,7 @@ RSpec.describe 'Account favorites' do
     end
 
     it 'clears all pages for only the signed-in user' do
-      favorites = create_favorites
+      favorites = create_legacy_favorites
       other = create(:favorite, airport: favorites.first.airport)
 
       delete clear_all_favorites_path

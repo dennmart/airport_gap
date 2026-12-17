@@ -56,6 +56,22 @@ RSpec.describe 'API Favorites' do
     let(:user) { create(:user) }
     let(:auth_headers) { { 'Authorization' => "Bearer token=#{user.token}" } }
 
+    it 'accepts the tenth favorite and rejects the eleventh' do
+      create_list(:favorite, 9, user: user)
+      airport = create(:airport)
+
+      post '/api/favorites', params: { airport_id: airport.iata }, headers: auth_headers, as: :json
+
+      expect(response).to have_http_status(:created)
+      expect(response.parsed_body.dig('data', 'id')).to eq(user.favorites.find_by!(airport: airport).id.to_s)
+
+      post '/api/favorites', params: { airport_id: create(:airport).iata }, headers: auth_headers, as: :json
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.parsed_body.dig('errors', 0, 'detail')).to eq('You can only save up to 10 favorite airports.')
+      expect(user.favorites.count).to eq(10)
+    end
+
     it 'returns 422 when creating a duplicate favorite' do
       airport = create(:airport)
       create(:favorite, user: user, airport: airport)
