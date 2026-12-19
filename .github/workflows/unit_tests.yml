@@ -47,13 +47,12 @@ jobs:
       - name: Set up Ruby and install gems
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0.10"
           bundler-cache: true
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "26.13.0"
+          node-version-file: .tool-versions
           cache: "yarn"
 
       - name: Install JS dependencies
