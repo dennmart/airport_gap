@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")/.."
+
+version() {
+  awk -v tool="$1" '$1 == tool && NF >= 2 { print $2; found = 1; exit }
+    END { if (!found) { print "Missing " tool " version in .tool-versions" > "/dev/stderr"; exit 1 } }' .tool-versions
+}
+
+ruby_version=$(version ruby)
+node_version=$(version nodejs)
+
+if [ "${1:-}" = "--print-args" ]; then
+  printf 'RUBY_VERSION=%s\nNODE_VERSION=%s\n' "$ruby_version" "$node_version"
+  exit 0
+fi
+
+exec docker build --build-arg "RUBY_VERSION=$ruby_version" --build-arg "NODE_VERSION=$node_version" "$@" .

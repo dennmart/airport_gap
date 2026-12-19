@@ -34,7 +34,7 @@ Unit and integration tests are set up with [RSpec](https://rspec.info/). To run 
 
 ## Docker
 
-A [Dockerfile](/Dockerfile) is provided to run the application in a [Docker](https://www.docker.com/) container. You can build the container locally with `docker build -t airport-gap .`.
+A [Dockerfile](/Dockerfile) is provided to run the application in a [Docker](https://www.docker.com/) container. You can build the container locally with `bin/docker-build -t airportgap:latest`. The script reads Ruby and Node.js versions from `.tool-versions` and passes them as Docker build arguments.
 
 To run Airport Gap using a built Docker image, you can use [Docker Compose](https://docs.docker.com/compose/) to spin up the application and its required services. The example `docker-compose.yml` file below starts a PostgreSQL database, a Redis server, and the Airport Gap application.
 

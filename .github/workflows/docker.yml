@@ -23,6 +23,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Read runtime versions
+        id: versions
+        run: bin/docker-build --print-args >> "$GITHUB_OUTPUT"
+
       - name: Log in to the Container registry
         uses: docker/login-action@v4
         with:
@@ -34,6 +38,9 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
+          build-args: |
+            RUBY_VERSION=${{ steps.versions.outputs.RUBY_VERSION }}
+            NODE_VERSION=${{ steps.versions.outputs.NODE_VERSION }}
           push: true
           tags: ghcr.io/${{ github.repository_owner }}/airport-gap:latest
           cache-from: type=registry,ref=ghcr.io/${{ github.repository_owner }}/airport-gap:latest

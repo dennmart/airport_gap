@@ -55,6 +55,9 @@ env:
 # https://kamal-deploy.org/docs/configuration/builders/
 builder:
   arch: amd64
+  args:
+    RUBY_VERSION: <%= File.read(".tool-versions")[/^ruby\s+(\S+)/, 1] %>
+    NODE_VERSION: <%= File.read(".tool-versions")[/^nodejs\s+(\S+)/, 1] %>
 
 # Update the IP addresses / host names for the servers
 # you'll use to deploy the database and Redis services.

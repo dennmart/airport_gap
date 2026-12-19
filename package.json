@@ -5,7 +5,7 @@
     "enabled": false
   },
   "engines": {
-    "node": ">= 26.15"
+    "node": "^26.15.0"
   },
   "dependencies": {
     "@hotwired/turbo-rails": "8.0.23",

@@ -15,6 +15,15 @@ Use the Ruby and Node.js versions pinned in `.tool-versions`. Install Bundler, Y
 - Run `bin/dev` to start Rails at http://localhost:3000 and watch JavaScript and Tailwind CSS for changes.
 - Run `yarn build` and `bin/rails tailwindcss:build` for one-time asset builds.
 
+### Runtime Version Management
+
+- Treat `.tool-versions` as the source of truth for exact Ruby and Node.js versions.
+- Keep GitHub Actions and Docker builds configured to read versions from `.tool-versions`. Avoid hardcoding runtime versions.
+- Keep the Ruby version in `Gemfile` synchronized with `.tool-versions`.
+- Use a compatible Node.js version range in `package.json` under `engines.node`. Review it when upgrading Node.js.
+- Use `bin/docker-build -t airportgap:latest` to build the Docker image locally.
+- Run `bin/docker-build --check` to validate Dockerfile changes.
+
 ## Coding Style
 
 Indent Ruby with two spaces. Use `snake_case` for methods and filenames and `CamelCase` for classes. For example, define `AirportDistance` in `airport_distance.rb`. Use explicit hash values such as `airport: airport`. Run `bin/rubocop` to check the rules in `.rubocop.yml`.
