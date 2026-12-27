@@ -1,7 +1,6 @@
 source 'https://rubygems.org'
-git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '4.0.10'
+ruby file: '.tool-versions'
 
 gem 'rails', '8.1.4.1'
 gem 'pg', '~> 1.7.0'

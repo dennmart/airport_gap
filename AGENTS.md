@@ -19,7 +19,7 @@ Use the Ruby and Node.js versions pinned in `.tool-versions`. Install Bundler, Y
 
 - Treat `.tool-versions` as the source of truth for exact Ruby and Node.js versions.
 - Keep GitHub Actions and Docker builds configured to read versions from `.tool-versions`. Avoid hardcoding runtime versions.
-- Keep the Ruby version in `Gemfile` synchronized with `.tool-versions`.
+- `Gemfile` reads the Ruby version from `.tool-versions`. Do not hardcode it there.
 - Use a compatible Node.js version range in `package.json` under `engines.node`. Review it when upgrading Node.js.
 - Use `bin/docker-build -t airportgap:latest` to build the Docker image locally.
 - Run `bin/docker-build --check` to validate Dockerfile changes.
